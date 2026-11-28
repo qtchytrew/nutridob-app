@@ -5,7 +5,7 @@ package.domain = org.anganwadi
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,ttf
 version = 0.1
-requirements = python3,kivy==2.3.0,cython==0.29.36,python-dateutil
+requirements = python3,kivy==2.3.0,six,python-dateutil
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET
