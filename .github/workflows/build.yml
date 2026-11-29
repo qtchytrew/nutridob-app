@@ -4,12 +4,11 @@ on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Checkout Repository
@@ -18,7 +17,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.14'
+          python-version: '3.11'
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -29,7 +28,6 @@ jobs:
       - name: Install Dependencies
         run: |
           sudo apt-get update
-
           sudo apt-get install -y \
             git zip unzip \
             autoconf automake autopoint \
@@ -38,20 +36,15 @@ jobs:
             libncurses5-dev libncursesw5-dev \
             libtinfo6 cmake \
             libffi-dev libssl-dev \
-            gettext
-
-      - name: Install Rust
-        run: |
-          curl https://sh.rustup.rs -sSf | sh -s -- -y
-          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+            gettext patch bzip2 \
+            libbz2-dev ccache
 
       - name: Install Buildozer
         run: |
           python -m pip install --upgrade pip
-
-          pip install git+https://github.com/kivy/buildozer
-
-          pip install legacy-cgi setuptools cython==0.29.34
+          pip install "setuptools<70" "wheel<0.44"
+          pip install "cython==0.29.34"
+          pip install buildozer
 
       - name: Build APK
         run: |
