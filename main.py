@@ -584,3 +584,108 @@ class NutriDOBScreen(Screen):
                 size_hint_y=None,
             )
             card.bind(minimum_height=card.setter("height"))
+
+ tag_lbl = Label(
+                text=category,
+                font_size=sp(12),
+                bold=True,
+                color=accent_color,
+                halign="left",
+                valign="top",
+                size_hint_y=None,
+            )
+            tag_lbl.bind(
+                width=lambda inst, w: setattr(inst, "text_size", (w, None)),
+                texture_size=lambda inst, ts: setattr(inst, "height", ts[1] + dp(2)),
+            )
+
+            eng_lbl = Label(
+                text=eng_val,
+                font_size=sp(17),
+                bold=True,
+                color=(0.08, 0.12, 0.18, 1),
+                halign="left",
+                valign="top",
+                size_hint_y=None,
+            )
+            eng_lbl.bind(
+                width=lambda inst, w: setattr(inst, "text_size", (w, None)),
+                texture_size=lambda inst, ts: setattr(inst, "height", ts[1] + dp(2)),
+            )
+
+            hin_lbl = Label(
+                text=hin_val,
+                font_name=HINDI_FONT,
+                font_size=sp(16),
+                color=(0.26, 0.32, 0.40, 1),
+                halign="left",
+                valign="top",
+                size_hint_y=None,
+            )
+            hin_lbl.bind(
+                width=lambda inst, w: setattr(inst, "text_size", (w, None)),
+                texture_size=lambda inst, ts: setattr(inst, "height", ts[1] + dp(4)),
+            )
+
+            card.add_widget(tag_lbl)
+            card.add_widget(eng_lbl)
+            card.add_widget(hin_lbl)
+            self.cards_box.add_widget(card)
+
+    def get_nutrition_items(self, m):
+        green = (0.06, 0.62, 0.40, 1)
+        blue = (0.14, 0.40, 0.90, 1)
+        orange = (0.90, 0.48, 0.06, 1)
+        purple = (0.48, 0.24, 0.82, 1)
+
+        if m < 6:
+            return [
+                ("NUTRITION  •  0 - 6 MONTHS", "Milk only", "पोषण: केवल दूध", green),
+                ("SUPPLEMENTS", "Mother's milk / formula milk", "पूरक आहार: माँ का दूध / फ़ॉर्मूला दूध", blue),
+                ("IDEAL WEIGHT", "3 - 7 kg", "वजन: 3 - 7 किलोग्राम", orange),
+                ("IDEAL HEIGHT", "50 - 65 cm", "लंबाई: 50 - 65 सेमी", purple),
+            ]
+        elif m < 12:
+            return [
+                ("NUTRITION  •  6 - 12 MONTHS", "Milk and soft home made food", "पोषण: दूध और नरम घर का भोजन", green),
+                ("SUPPLEMENTS", "Mashed dal, rice", "पूरक आहार: मसली हुई दाल, चावल", blue),
+                ("IDEAL WEIGHT", "7 - 10 kg", "वजन: 7 - 10 किलोग्राम", orange),
+                ("IDEAL HEIGHT", "65 - 75 cm", "लंबाई: 65 - 75 सेमी", purple),
+            ]
+        elif m < 60:
+            return [
+                ("NUTRITION  •  1 - 5 YEARS", "Home made food", "पोषण: घर का बना भोजन", green),
+                ("SUPPLEMENTS", "Dal, roti, milk", "पूरक आहार: दाल, रोटी, दूध", blue),
+                ("IDEAL WEIGHT", "9 - 18 kg", "वजन: 9 - 18 किलोग्राम", orange),
+                ("IDEAL HEIGHT", "75 - 110 cm", "लंबाई: 75 - 110 सेमी", purple),
+            ]
+        else:
+            return [
+                ("NUTRITION  •  5+ YEARS", "Regular healthy home food", "पोषण: नियमित स्वस्थ घर का भोजन", green),
+                ("SUPPLEMENTS", "Dal, roti, vegetables", "पूरक आहार: दाल, रोटी, सब्ज़ी", blue),
+                ("IDEAL WEIGHT", "18 kg and above", "वजन: 18 किलोग्राम या अधिक", orange),
+                ("IDEAL HEIGHT", "110 cm and above", "लंबाई: 110 सेमी या अधिक", purple),
+            ]
+
+
+class NutriDOBApp(App):
+    def build(self):
+        self.title = "NutriDOB - Anganwadi Tool"
+        self.sm = ScreenManager()
+        self.sm.add_widget(HomeScreen(name="home"))
+        self.sm.add_widget(NutriDOBScreen(name="nutridob"))
+        Window.bind(on_keyboard=self.on_back_button)
+        return self.sm
+
+    def on_back_button(self, window, key, *args):
+        if key == 27:
+            if self.sm.current != "home":
+                self.sm.transition.direction = "right"
+                self.sm.current = "home"
+                return True
+        return False
+
+
+if __name__ == "__main__":
+    NutriDOBApp().run()
+    
