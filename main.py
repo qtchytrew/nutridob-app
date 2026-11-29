@@ -583,4 +583,4 @@ class NutriDOBScreen(Screen):
                 spacing=dp(4),
                 size_hint_y=None,
             )
-            card.bind(minimum_height=
+            card.bind(minimum_height=card.setter("height"))
